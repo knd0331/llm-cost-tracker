@@ -1,0 +1,27 @@
+/* Tailwind CSS v4 — Vite 플러그인 방식으로 처리됨 */
+@import "tailwindcss";
+
+/* ── 디자인 토큰 ─────────────────────────────────── */
+:root {
+  --color-surface: oklch(97% 0.005 260);
+  --color-surface-raised: oklch(100% 0 0);
+  --color-text-primary: oklch(18% 0.01 260);
+  --color-text-secondary: oklch(45% 0.01 260);
+  --color-accent: oklch(58% 0.22 265);
+  --color-accent-subtle: oklch(94% 0.05 265);
+  --color-border: oklch(88% 0.008 260);
+  --color-success: oklch(58% 0.18 145);
+  --color-warning: oklch(72% 0.19 75);
+  --color-danger: oklch(58% 0.22 25);
+
+  --radius-card: 0.75rem;
+  --shadow-card: 0 1px 3px oklch(0% 0 0 / 0.08), 0 4px 12px oklch(0% 0 0 / 0.04);
+}
+
+/* ── 베이스 ─────────────────────────────────────── */
+body {
+  background-color: var(--color-surface);
+  color: var(--color-text-primary);
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

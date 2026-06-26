@@ -1,0 +1,97 @@
+spring:
+  application:
+    name: tokenledger
+
+  # ── 데이터소스 (환경 변수 주입) ─────────────────────
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5432/tokenledger}
+    username: ${SPRING_DATASOURCE_USERNAME:tokenledger}
+    password: ${SPRING_DATASOURCE_PASSWORD:localdevpassword}
+    driver-class-name: org.postgresql.Driver
+
+  # ── JPA / Hibernate ──────────────────────────────
+  jpa:
+    hibernate:
+      # Flyway 가 스키마를 관리하므로 validate 모드 사용
+      ddl-auto: validate
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+        format_sql: true
+
+  # ── Flyway 마이그레이션 ───────────────────────────
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+
+# ── Spring Boot Actuator ──────────────────────────
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always
+
+# ── springdoc / Swagger UI ────────────────────────
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui
+
+# ── JWT 설정 ──────────────────────────────────────
+app:
+  jwt:
+    secret: ${JWT_SECRET:local-dev-jwt-secret-at-least-32-chars-long}
+  seed:
+    admin-email: ${ADMIN_EMAIL:admin@tokenledger.local}
+    admin-password: ${ADMIN_PASSWORD:adminpass123}
+    # 데모 VIEWER 계정 (조회 전용 권한 시연용)
+    viewer-email: ${VIEWER_EMAIL:viewer@tokenledger.local}
+    viewer-password: ${VIEWER_PASSWORD:viewerpass123}
+    api-key: ${SEED_API_KEY:}
+  # ── 모델 단가 자동 동기화 (LiteLLM) ───────────────
+  price-sync:
+    source-url: ${PRICE_SYNC_SOURCE_URL:https://raw.githubusercontent.com/BerriAI/litellm/main/model_prices_and_context_window.json}
+    # 동기화 대상 provider (LiteLLM litellm_provider 값, 쉼표 구분)
+    providers: ${PRICE_SYNC_PROVIDERS:openai,anthropic}
+    # 매일 자동 동기화 on/off (테스트 등에서 끄려면 false)
+    scheduled-enabled: ${PRICE_SYNC_SCHEDULED_ENABLED:true}
+    # 동기화 주기 (기본: 매일 06:00 KST)
+    cron: ${PRICE_SYNC_CRON:0 0 6 * * *}
+    # 스케줄 타임존 (cron 해석 기준; 기본: 한국 시간 — 미지정 시 컨테이너 UTC로 돌던 문제 방지)
+    zone: ${PRICE_SYNC_ZONE:Asia/Seoul}
+  # ── 일별 사용량 사전계산(rollup) 재계산 ───────────
+  rollup:
+    # 기동 시 1회 전체 재계산 on/off (데모 데이터 즉시 반영용)
+    startup-enabled: ${ROLLUP_STARTUP_ENABLED:true}
+    # 야간 전체 재계산 on/off (테스트 등에서 끄려면 false)
+    scheduled-enabled: ${ROLLUP_SCHEDULED_ENABLED:true}
+    # 재계산 주기 (기본: 매일 03:00 KST)
+    cron: ${ROLLUP_CRON:0 0 3 * * *}
+    # 스케줄 타임존 (cron 해석 기준; 기본: 한국 시간)
+    zone: ${ROLLUP_ZONE:Asia/Seoul}
+  # ── 비용 이상치 탐지(anomaly) ─────────────────────
+  anomaly:
+    # trailing baseline 윈도우(일). 평가일 직전 최대 window 일을 baseline 으로 삼는다.
+    window: ${ANOMALY_WINDOW:14}
+    # z-score 계산에 필요한 최소 prior 일수 (미만이면 그 날은 건너뜀)
+    min-prior: ${ANOMALY_MIN_PRIOR:3}
+    # 이상치로 플래그할 z-score 임계값 (양의 급등만 탐지)
+    threshold: ${ANOMALY_THRESHOLD:3.0}
+    # 기동 시 1회 전체 재탐지 on/off (rollup 이후 실행 — @Order 보장)
+    startup-enabled: ${ANOMALY_STARTUP_ENABLED:true}
+    # 야간 전체 재탐지 on/off (테스트 등에서 끄려면 false)
+    scheduled-enabled: ${ANOMALY_SCHEDULED_ENABLED:true}
+    # 재탐지 주기 (기본: 매일 03:30 KST — rollup 03:00 이후)
+    cron: ${ANOMALY_CRON:0 30 3 * * *}
+    # 스케줄 타임존 (cron 해석 기준; 기본: 한국 시간)
+    zone: ${ANOMALY_ZONE:Asia/Seoul}
+
+# ── 서버 포트 ─────────────────────────────────────
+server:
+  port: 8080

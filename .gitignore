@@ -1,0 +1,65 @@
+# ======================
+# 환경 변수 / 시크릿
+# ======================
+.env
+.env.local
+.env.*.local
+
+# ======================
+# Gradle 빌드 산출물
+# ======================
+.gradle/
+build/
+backend/.gradle/
+backend/build/
+backend/bin/
+*.class
+*.jar
+*.war
+*.ear
+
+# ======================
+# Node / 프론트엔드
+# ======================
+node_modules/
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+dist/
+.npm/
+
+# ======================
+# IDE / 에디터
+# ======================
+.idea/
+*.iml
+*.ipr
+*.iws
+.vscode/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# ======================
+# 테스트 / 커버리지
+# ======================
+.testcontainers/
+testcontainers.properties
+*.lcov
+coverage/
+
+# ======================
+# 로그
+# ======================
+*.log
+logs/
+
+# ======================
+# 도구 / 에이전트 상태 (커밋 금지)
+# ======================
+# Serena (심볼 캐시 · 프로젝트 메모리)
+.serena/
+# oh-my-claudecode 운영 상태 — .omc/skills 는 프로젝트 스킬용으로 커밋 허용 (중첩 디렉터리 포함)
+**/.omc/*
+!**/.omc/skills/
