@@ -50,6 +50,12 @@ testcontainers.properties
 coverage/
 
 # ======================
+# TypeScript / 린트 캐시
+# ======================
+*.tsbuildinfo
+.eslintcache
+
+# ======================
 # 로그
 # ======================
 *.log
@@ -60,6 +66,8 @@ logs/
 # ======================
 # Serena (심볼 캐시 · 프로젝트 메모리)
 .serena/
+# Claude Code 개인 로컬 설정 (권한 설정 — 커밋 금지)
+.claude/settings.local.json
 # oh-my-claudecode 운영 상태 — .omc/skills 는 프로젝트 스킬용으로 커밋 허용 (중첩 디렉터리 포함)
 **/.omc/*
 !**/.omc/skills/
