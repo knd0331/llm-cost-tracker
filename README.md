@@ -2,6 +2,14 @@
 
 LLM API 사용량·비용 추적 + 예산 알림 대시보드
 
+![Java](https://img.shields.io/badge/Java-21_LTS-007396?logo=openjdk&logoColor=white)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.x-6DB33F?logo=springboot&logoColor=white)
+![React](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=black)
+![Vite](https://img.shields.io/badge/Vite-6.x-646CFF?logo=vite&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?logo=typescript&logoColor=white)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-16-4169E1?logo=postgresql&logoColor=white)
+![Docker](https://img.shields.io/badge/Docker-Compose_V2-2496ED?logo=docker&logoColor=white)
+
 > Java 21 + Spring Boot 3.5.x / React 19 + Vite / PostgreSQL 16 / Docker.
 
 > 📄 **설계 문서는 [`docs/DESIGN.md`](docs/DESIGN.md) 를 보세요** — 서비스 개요·스택 근거·시스템 구성도·DB 설계(ERD)·API 예시·AI 활용·한계까지 한 파일에 정리되어 있습니다.
